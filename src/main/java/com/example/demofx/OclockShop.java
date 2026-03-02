@@ -116,8 +116,8 @@ public class OclockShop extends Application
         Stage upd = new Stage();
         upd.setTitle("Изменение времени на часах");
 
-        TextField hours = new TextField("" + item.getHours());
-        TextField minutes = new TextField("" + item.getMinutes());
+        TextField hours = new TextField(String.format("%02d", item.getHours()));
+        TextField minutes = new TextField(String.format("%02d", item.getMinutes()));
 
         Label infoOc = new Label();
         Label status = new Label();

@@ -1,6 +1,7 @@
 package com.example.demofx;
 import javafx.scene.control.Label;
 import javafx.scene.control.ListView;
+import java.util.Random;
 
 import java.util.*;
 
@@ -8,6 +9,7 @@ import static java.util.Collection.*;
 
 public class OclockChoise
 {
+    Random rand = new Random();
     Scanner scan = new Scanner(System.in);
     String Name;
     double price;
@@ -18,8 +20,13 @@ public class OclockChoise
     {
         this.Name = name;
         this.price = Price;
-        this.hours = 0;
-        this.minutes = 0;
+        this.hours = rand.nextInt(24);
+        this.minutes = rand.nextInt(60);
+        if (minutes < 10)
+        {
+            String m = "0" + Integer.toString(minutes);
+            this.minutes = Integer.parseInt(m);
+        }
     }
     public String getName()
     {
